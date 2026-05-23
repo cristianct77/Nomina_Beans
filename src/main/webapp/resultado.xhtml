@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <title>Nómina de #{nominaBean.nombre}</title>
+</h:head>
+
+<h:body style="background-color: #e6f0fa; font-family: 'Verdana', sans-serif; color: #222;">
+    <header>
+        <h1 style="font-family: 'Times New Roman';">NÓMINA</h1>
+    </header>
+
+    <main>
+        <table>
+            <tr><td>Nombre</td><td>#{nominaBean.nombre}</td></tr>
+            <tr><td>Número de documento</td><td>#{nominaBean.id}</td></tr>
+            <tr><td>Salario base</td><td>#{nominaBean.salarioBasicoFormateado}</td></tr>
+            <tr><td>Días trabajados</td><td>#{nominaBean.dias}</td></tr>
+        </table>
+
+        <br/><br/>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Salario</th>
+                    <th>Auxilio de transporte</th>
+                    <th>Salud</th>
+                    <th>Pensión</th>
+                    <th>Total a pagar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#{nominaBean.salarioFormateado}</td>
+                    <td>#{nominaBean.auxilioFormateado}</td>
+                    <td>#{nominaBean.saludFormateado}</td>
+                    <td>#{nominaBean.pensionFormateado}</td>
+                    <td>#{nominaBean.totalFormateado}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h:form>
+            <h:commandButton value="Volver al formulario" action="index" style="margin-top:20px;" />
+        </h:form>
+    </main>
+
+    <footer>
+        <h3>Cristian Castro Tapiero - ccastrot@udistrital.edu.co - 20222578114 - Programación avanzada</h3>
+    </footer>
+</h:body>
+</html>
